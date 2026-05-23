@@ -1,0 +1,38 @@
+<!--
+  ════════════════════════════════════════════════════════════════
+  PATHFINDER · EmailJS Template  —  FREE PLAN SETUP
+  ════════════════════════════════════════════════════════════════
+
+  PASTE ONLY THE BODY BELOW INTO THE EMAILJS TEMPLATE EDITOR
+  (the part between the ─── markers)
+
+  Template Settings to fill in:
+  ┌─────────────────────────────────────────────────────────────┐
+  │  Subject : Your Pathfinder Career Report — {{personality_type}}
+  │  To Email: {{to_email}}
+  │  To Name : {{to_name}}
+  │  Reply To: {{reply_to}}
+  │  Body    : (paste the line below, nothing else)             │
+  └─────────────────────────────────────────────────────────────┘
+
+  ─── COPY THIS ONE LINE INTO THE TEMPLATE BODY ───────────────
+
+  {{{report_html}}}
+
+  ─────────────────────────────────────────────────────────────
+
+  That's it. The triple braces {{{ }}} tell EmailJS to render
+  the variable as raw HTML instead of escaped text.
+
+  The full styled email is built inside sendReport.js and
+  passed as the `report_html` variable automatically.
+
+  Variables sent by sendReport.js:
+    {{to_name}}          — recipient name
+    {{to_email}}         — recipient email
+    {{reply_to}}         — same as to_email
+    {{personality_type}} — used in Subject line only
+    {{{report_html}}}    — the full email HTML (triple braces!)
+  ════════════════════════════════════════════════════════════════
+-->
+{{{report_html}}}
