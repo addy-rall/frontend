@@ -7,14 +7,14 @@ function CompassIllustration() {
     <svg viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg"
          style={{ width: '100%', maxWidth: '440px' }}>
       {/* Outer glow rings */}
-      <circle cx="220" cy="220" r="200" fill="rgba(45,107,107,0.04)" />
-      <circle cx="220" cy="220" r="160" fill="rgba(45,107,107,0.06)" />
-      <circle cx="220" cy="220" r="120" fill="rgba(45,107,107,0.08)" />
+      <circle cx="220" cy="220" r="200" fill="rgba(94,196,196,0.05)" />
+      <circle cx="220" cy="220" r="160" fill="rgba(94,196,196,0.07)" />
+      <circle cx="220" cy="220" r="120" fill="rgba(94,196,196,0.09)" />
 
       {/* Compass circle */}
-      <circle cx="220" cy="220" r="180" stroke="rgba(45,107,107,0.15)" strokeWidth="1"/>
-      <circle cx="220" cy="220" r="140" stroke="rgba(45,107,107,0.1)"  strokeWidth="0.5"/>
-      <circle cx="220" cy="220" r="100" stroke="rgba(45,107,107,0.08)" strokeWidth="0.5"/>
+      <circle cx="220" cy="220" r="180" stroke="rgba(94,196,196,0.25)" strokeWidth="1"/>
+      <circle cx="220" cy="220" r="140" stroke="rgba(94,196,196,0.15)" strokeWidth="0.5"/>
+      <circle cx="220" cy="220" r="100" stroke="rgba(94,196,196,0.1)"  strokeWidth="0.5"/>
 
       {/* Degree ticks */}
       {Array.from({length: 36}).map((_, i) => {
@@ -25,7 +25,7 @@ function CompassIllustration() {
           <line key={i}
             x1={220 + Math.sin(angle) * r1} y1={220 - Math.cos(angle) * r1}
             x2={220 + Math.sin(angle) * r2} y2={220 - Math.cos(angle) * r2}
-            stroke="rgba(45,107,107,0.25)" strokeWidth={i % 9 === 0 ? 1.5 : 0.5}
+            stroke="rgba(94,196,196,0.4)" strokeWidth={i % 9 === 0 ? 1.5 : 0.5}
           />
         )
       })}
@@ -33,28 +33,28 @@ function CompassIllustration() {
       {/* Cardinal direction labels */}
       {[['N','220','54'],['S','220','396'],['E','386','226'],['W','54','226']].map(([l,x,y]) => (
         <text key={l} x={x} y={y} textAnchor="middle" dominantBaseline="middle"
-          fontSize="13" fontWeight="600" fill="rgba(45,107,107,0.5)"
+          fontSize="13" fontWeight="600" fill="rgba(94,196,196,0.7)"
           fontFamily="'DM Sans', sans-serif">
           {l}
         </text>
       ))}
 
-      {/* Compass rose — N needle (teal) */}
+      {/* Compass rose — N needle (bright teal) */}
       <polygon points="220,70 214,220 220,205 226,220"
-        fill="rgba(45,107,107,0.85)" />
-      {/* S needle (light) */}
+        fill="rgba(94,196,196,0.95)" />
+      {/* S needle (dim) */}
       <polygon points="220,370 214,220 220,235 226,220"
-        fill="rgba(45,107,107,0.25)" />
+        fill="rgba(94,196,196,0.25)" />
       {/* E needle */}
       <polygon points="370,220 220,214 235,220 220,226"
-        fill="rgba(45,107,107,0.4)" />
+        fill="rgba(94,196,196,0.5)" />
       {/* W needle */}
       <polygon points="70,220 220,214 205,220 220,226"
-        fill="rgba(45,107,107,0.2)" />
+        fill="rgba(94,196,196,0.2)" />
 
       {/* Center circle */}
-      <circle cx="220" cy="220" r="14" fill="white" stroke="rgba(45,107,107,0.4)" strokeWidth="1.5"/>
-      <circle cx="220" cy="220" r="6" fill="rgba(45,107,107,0.8)" />
+      <circle cx="220" cy="220" r="14" fill="rgba(22,39,54,1)" stroke="rgba(94,196,196,0.6)" strokeWidth="1.5"/>
+      <circle cx="220" cy="220" r="6" fill="rgba(94,196,196,0.9)" />
 
       {/* Floating orbs */}
       {[
@@ -65,7 +65,7 @@ function CompassIllustration() {
         {cx:220,cy:50,r:3,op:0.3,d:4.5},
       ].map((o,i) => (
         <circle key={i} cx={o.cx} cy={o.cy} r={o.r}
-          fill={`rgba(45,107,107,${o.op})`}
+          fill={`rgba(94,196,196,${o.op})`}
           style={{animation:`float ${o.d}s ease-in-out ${i*0.4}s infinite`}}/>
       ))}
     </svg>
@@ -92,12 +92,13 @@ function RotatingWord() {
 
   return (
     <span style={{
-      color: 'var(--teal)', fontStyle: 'italic',
+      color: 'rgba(94,196,196,1)', fontStyle: 'italic',
       display: 'inline-block',
       opacity: visible ? 1 : 0,
       transform: visible ? 'translateY(0)' : 'translateY(-8px)',
       transition: 'opacity 0.35s ease, transform 0.35s ease',
       minWidth: '160px',
+      textShadow: '0 0 30px rgba(94,196,196,0.4)',
     }}>
       {ROTATING_WORDS[idx]}.
     </span>
@@ -113,7 +114,7 @@ function FloatingParticles() {
     size: 3 + Math.random() * 6,
     dur: 5 + Math.random() * 8,
     delay: Math.random() * 4,
-    opacity: 0.08 + Math.random() * 0.15,
+    opacity: 0.08 + Math.random() * 0.18,
   }))
   return (
     <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden' }}>
@@ -123,10 +124,67 @@ function FloatingParticles() {
           left: `${p.x}%`, top: `${p.y}%`,
           width: `${p.size}px`, height: `${p.size}px`,
           borderRadius: '50%',
-          background: `rgba(45,107,107,${p.opacity})`,
+          background: `rgba(94,196,196,${p.opacity})`,
           animation: `float ${p.dur}s ease-in-out ${p.delay}s infinite`,
         }} />
       ))}
+    </div>
+  )
+}
+
+// ── Marquee strip ─────────────────────────────────────────────────
+const MARQUEE_ITEMS = [
+  '✦ Personality Assessment', '◈ Resume Analyser', '✦ Career Counselling',
+  '◈ 12,000+ Students Guided', '✦ 94% Job Placement', '◈ 180+ Career Paths',
+  '✦ AI-Powered Guidance', '◈ Free Consultation', '✦ Discover Your Path',
+]
+
+function MarqueeStrip() {
+  const repeated = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS]
+  return (
+    <div style={{
+      position: 'absolute', bottom: 0, left: 0, right: 0,
+      height: '48px',
+      background: 'rgba(94,196,196,0.08)',
+      borderTop: '1px solid rgba(94,196,196,0.18)',
+      borderBottom: '1px solid rgba(94,196,196,0.1)',
+      backdropFilter: 'blur(8px)',
+      overflow: 'hidden',
+      display: 'flex', alignItems: 'center',
+      zIndex: 10,
+    }}>
+      {/* Fade edges */}
+      <div style={{
+        position: 'absolute', left: 0, top: 0, bottom: 0, width: '80px',
+        background: 'linear-gradient(90deg, rgba(13,26,31,0.9) 0%, transparent 100%)',
+        zIndex: 2, pointerEvents: 'none',
+      }} />
+      <div style={{
+        position: 'absolute', right: 0, top: 0, bottom: 0, width: '80px',
+        background: 'linear-gradient(270deg, rgba(13,26,31,0.9) 0%, transparent 100%)',
+        zIndex: 2, pointerEvents: 'none',
+      }} />
+      <div style={{
+        display: 'flex', gap: '0',
+        animation: 'marquee-scroll 28s linear infinite',
+        whiteSpace: 'nowrap',
+        willChange: 'transform',
+      }}>
+        {repeated.map((item, i) => (
+          <span key={i} style={{
+            display: 'inline-flex', alignItems: 'center',
+            padding: '0 2rem',
+            fontFamily: "'DM Sans', sans-serif",
+            fontSize: '0.72rem',
+            fontWeight: 600,
+            letterSpacing: '0.12em',
+            textTransform: 'uppercase',
+            color: i % 2 === 0 ? 'rgba(94,196,196,0.85)' : 'rgba(180,220,220,0.55)',
+          }}>
+            {item}
+          </span>
+        ))}
+      </div>
     </div>
   )
 }
@@ -136,7 +194,6 @@ export default function SeedSection({ onStartAssessment, onCounsellors, onResume
   const [mousePos, setMousePos] = useState({ x: 0.5, y: 0.5 })
   const sectionRef = useRef(null)
 
-  // Subtle parallax on mouse move
   useEffect(() => {
     const handleMove = (e) => {
       const rect = sectionRef.current?.getBoundingClientRect()
@@ -163,10 +220,11 @@ export default function SeedSection({ onStartAssessment, onCounsellors, onResume
       id="seed"
       style={{
         minHeight: '100vh',
-        background: 'linear-gradient(160deg, #d4dfe8 0%, #c2d2de 40%, #aec4d2 100%)',
+        background: 'linear-gradient(150deg, #0d1a1f 0%, #162736 45%, #1e3546 75%, #182c3c 100%)',
         display: 'flex',
         alignItems: 'center',
         paddingTop: '68px',
+        paddingBottom: '48px', /* space for marquee */
         position: 'relative',
         overflow: 'hidden',
       }}
@@ -174,8 +232,8 @@ export default function SeedSection({ onStartAssessment, onCounsellors, onResume
       {/* Animated background gradient that follows mouse */}
       <div style={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
-        background: `radial-gradient(ellipse at ${50 + parallaxX}% ${40 + parallaxY}%, rgba(45,107,107,0.12) 0%, transparent 55%),
-                     radial-gradient(ellipse at ${80 - parallaxX * 0.5}% ${80 - parallaxY * 0.5}%, rgba(255,255,255,0.18) 0%, transparent 45%)`,
+        background: `radial-gradient(ellipse at ${50 + parallaxX}% ${40 + parallaxY}%, rgba(94,196,196,0.1) 0%, transparent 55%),
+                     radial-gradient(ellipse at ${80 - parallaxX * 0.5}% ${80 - parallaxY * 0.5}%, rgba(94,196,196,0.05) 0%, transparent 45%)`,
         transition: 'background 0.1s ease',
       }} />
 
@@ -185,8 +243,8 @@ export default function SeedSection({ onStartAssessment, onCounsellors, onResume
       <div style={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
         backgroundImage: `
-          linear-gradient(rgba(45,107,107,0.04) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(45,107,107,0.04) 1px, transparent 1px)
+          linear-gradient(rgba(94,196,196,0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(94,196,196,0.04) 1px, transparent 1px)
         `,
         backgroundSize: '60px 60px',
       }} />
@@ -203,15 +261,21 @@ export default function SeedSection({ onStartAssessment, onCounsellors, onResume
           {/* Badge */}
           <div className="reveal" style={{
             display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
-            background: 'rgba(255,255,255,0.35)', backdropFilter: 'blur(10px)',
+            background: 'rgba(94,196,196,0.1)',
+            backdropFilter: 'blur(10px)',
             padding: '0.4rem 1rem', borderRadius: '2px', marginBottom: '1.75rem',
-            border: '1px solid rgba(255,255,255,0.5)',
+            border: '1px solid rgba(94,196,196,0.25)',
           }}>
             <span style={{
               width: '6px', height: '6px', borderRadius: '50%',
-              background: 'var(--teal)', animation: 'pulse-ring 2s ease-out infinite',
+              background: 'rgba(94,196,196,1)',
+              animation: 'pulse-ring 2s ease-out infinite',
+              boxShadow: '0 0 8px rgba(94,196,196,0.7)',
             }} />
-            <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.12em', color: 'var(--teal)', textTransform: 'uppercase' }}>
+            <span style={{
+              fontFamily: 'var(--font-body)', fontSize: '0.72rem', fontWeight: 600,
+              letterSpacing: '0.12em', color: 'rgba(94,196,196,0.9)', textTransform: 'uppercase',
+            }}>
               Discover your path
             </span>
           </div>
@@ -221,7 +285,8 @@ export default function SeedSection({ onStartAssessment, onCounsellors, onResume
             fontFamily: 'var(--font-display)',
             fontSize: 'clamp(2.4rem, 5vw, 4rem)',
             fontWeight: 700, lineHeight: 1.1,
-            color: 'var(--text-dark)', marginBottom: '1.25rem',
+            color: 'rgba(220,240,240,1)',
+            marginBottom: '1.25rem',
             letterSpacing: '-0.03em',
           }}>
             Navigate Your<br />
@@ -230,7 +295,7 @@ export default function SeedSection({ onStartAssessment, onCounsellors, onResume
 
           <p className="reveal delay-2" style={{
             fontFamily: 'var(--font-body)', fontSize: '1.05rem',
-            lineHeight: 1.75, color: 'var(--text-mid)',
+            lineHeight: 1.75, color: 'rgba(160,200,210,0.8)',
             maxWidth: '420px', marginBottom: '2.5rem',
           }}>
             AI-powered career guidance for students and professionals.
@@ -239,19 +304,37 @@ export default function SeedSection({ onStartAssessment, onCounsellors, onResume
 
           {/* CTA buttons */}
           <div className="reveal delay-3" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '2rem' }}>
-            <button onClick={handleStart} className="btn-primary" style={{ padding: '0.9rem 2rem', fontSize: '0.95rem' }}>
+            <button
+              onClick={handleStart}
+              className="btn-primary"
+              style={{
+                padding: '0.9rem 2rem', fontSize: '0.95rem',
+                background: 'rgba(94,196,196,1)',
+                color: '#0d1a1f',
+                border: 'none',
+                borderRadius: '2px',
+                fontWeight: 700,
+                cursor: 'pointer',
+                transition: 'all 0.2s ease',
+                boxShadow: '0 0 24px rgba(94,196,196,0.35)',
+                fontFamily: 'var(--font-body)',
+              }}
+              onMouseEnter={e => { e.currentTarget.style.background = 'rgba(130,220,220,1)'; e.currentTarget.style.boxShadow = '0 0 36px rgba(94,196,196,0.55)' }}
+              onMouseLeave={e => { e.currentTarget.style.background = 'rgba(94,196,196,1)'; e.currentTarget.style.boxShadow = '0 0 24px rgba(94,196,196,0.35)' }}
+            >
               Take Free Assessment →
             </button>
             <button onClick={() => onResumeAnalyser && onResumeAnalyser()} style={{
               display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
               padding: '0.9rem 1.75rem',
-              background: 'rgba(255,255,255,0.45)', backdropFilter: 'blur(8px)',
-              border: '1.5px solid rgba(45,107,107,0.3)', borderRadius: '2px',
+              background: 'rgba(94,196,196,0.08)',
+              backdropFilter: 'blur(8px)',
+              border: '1.5px solid rgba(94,196,196,0.3)', borderRadius: '2px',
               fontFamily: 'var(--font-body)', fontSize: '0.9rem', fontWeight: 500,
-              color: 'var(--teal)', cursor: 'none', transition: 'all 0.2s ease',
+              color: 'rgba(94,196,196,0.9)', cursor: 'pointer', transition: 'all 0.2s ease',
             }}
-            onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.65)'; e.currentTarget.style.borderColor = 'var(--teal)' }}
-            onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.45)'; e.currentTarget.style.borderColor = 'rgba(45,107,107,0.3)' }}
+            onMouseEnter={e => { e.currentTarget.style.background = 'rgba(94,196,196,0.18)'; e.currentTarget.style.borderColor = 'rgba(94,196,196,0.7)' }}
+            onMouseLeave={e => { e.currentTarget.style.background = 'rgba(94,196,196,0.08)'; e.currentTarget.style.borderColor = 'rgba(94,196,196,0.3)' }}
             >
               📄 Analyse Resume
             </button>
@@ -262,10 +345,11 @@ export default function SeedSection({ onStartAssessment, onCounsellors, onResume
             {['✦ Personality Assessment', '📄 Resume Analyser', '👥 Free Counsellors'].map(tag => (
               <span key={tag} style={{
                 padding: '0.3rem 0.75rem',
-                background: 'rgba(255,255,255,0.35)', backdropFilter: 'blur(6px)',
-                border: '1px solid rgba(255,255,255,0.5)', borderRadius: '2px',
+                background: 'rgba(94,196,196,0.08)',
+                backdropFilter: 'blur(6px)',
+                border: '1px solid rgba(94,196,196,0.2)', borderRadius: '2px',
                 fontFamily: 'var(--font-body)', fontSize: '0.72rem', fontWeight: 500,
-                color: 'var(--text-mid)',
+                color: 'rgba(140,210,215,0.8)',
               }}>{tag}</span>
             ))}
           </div>
@@ -273,12 +357,19 @@ export default function SeedSection({ onStartAssessment, onCounsellors, onResume
           {/* Stats */}
           <div className="reveal delay-5" style={{
             display: 'flex', gap: '2.5rem', flexWrap: 'wrap',
-            paddingTop: '2rem', borderTop: '1px solid rgba(0,0,0,0.1)',
+            paddingTop: '2rem',
+            borderTop: '1px solid rgba(94,196,196,0.15)',
           }}>
             {[['12,000+', 'Students guided'], ['94%', 'Job placement'], ['180+', 'Career paths']].map(([num, label]) => (
               <div key={label}>
-                <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.6rem', fontWeight: 700, color: 'var(--text-dark)', letterSpacing: '-0.02em' }}>{num}</div>
-                <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.1rem' }}>{label}</div>
+                <div style={{
+                  fontFamily: 'var(--font-display)', fontSize: '1.6rem', fontWeight: 700,
+                  color: 'rgba(220,240,240,1)', letterSpacing: '-0.02em',
+                }}>{num}</div>
+                <div style={{
+                  fontFamily: 'var(--font-body)', fontSize: '0.75rem',
+                  color: 'rgba(120,180,195,0.7)', marginTop: '0.1rem',
+                }}>{label}</div>
               </div>
             ))}
           </div>
@@ -294,8 +385,8 @@ export default function SeedSection({ onStartAssessment, onCounsellors, onResume
             {/* Glow behind compass */}
             <div style={{
               position: 'absolute', inset: '10%',
-              background: 'radial-gradient(circle, rgba(45,107,107,0.12) 0%, transparent 70%)',
-              borderRadius: '50%', filter: 'blur(20px)',
+              background: 'radial-gradient(circle, rgba(94,196,196,0.15) 0%, transparent 70%)',
+              borderRadius: '50%', filter: 'blur(24px)',
             }} />
             <div className="float-slow">
               <CompassIllustration />
@@ -306,24 +397,38 @@ export default function SeedSection({ onStartAssessment, onCounsellors, onResume
 
       {/* Scroll hint */}
       <div style={{
-        position: 'absolute', bottom: '2rem', left: '50%',
+        position: 'absolute', bottom: '64px', left: '50%',
         transform: 'translateX(-50%)',
         display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.4rem',
-        cursor: 'none',
+        cursor: 'pointer',
+        zIndex: 5,
       }} onClick={() => document.getElementById('grow')?.scrollIntoView({ behavior: 'smooth' })}>
-        <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.68rem', letterSpacing: '0.1em', color: 'rgba(0,0,0,0.35)', textTransform: 'uppercase' }}>Scroll</span>
+        <span style={{
+          fontFamily: 'var(--font-body)', fontSize: '0.68rem',
+          letterSpacing: '0.1em', color: 'rgba(94,196,196,0.45)',
+          textTransform: 'uppercase',
+        }}>Scroll</span>
         <div style={{
-          width: '28px', height: '44px', border: '1.5px solid rgba(0,0,0,0.2)', borderRadius: '14px',
+          width: '28px', height: '44px',
+          border: '1.5px solid rgba(94,196,196,0.25)', borderRadius: '14px',
           display: 'flex', justifyContent: 'center', paddingTop: '6px',
         }}>
           <div style={{
-            width: '4px', height: '8px', background: 'rgba(0,0,0,0.35)',
+            width: '4px', height: '8px',
+            background: 'rgba(94,196,196,0.45)',
             borderRadius: '2px', animation: 'float 2s ease-in-out infinite',
           }} />
         </div>
       </div>
 
+      {/* ── Marquee strip at junction ── */}
+      <MarqueeStrip />
+
       <style>{`
+        @keyframes marquee-scroll {
+          0%   { transform: translateX(0); }
+          100% { transform: translateX(-33.333%); }
+        }
         @media (max-width: 768px) {
           .seed-grid { grid-template-columns: 1fr !important; padding: 5rem 1.5rem 3rem !important; gap: 2rem !important; }
         }
