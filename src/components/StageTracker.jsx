@@ -64,7 +64,7 @@ export default function StageTracker() {
                 fontSize: '0.55rem',
                 fontWeight: 600,
                 letterSpacing: '0.12em',
-                color: isActive ? 'var(--text-dark)' : 'rgba(0,0,0,0.35)',
+                color: isActive ? 'var(--text-dark)' : 'rgba(247, 243, 243, 0.35)',
                 transition: 'color 0.3s',
                 lineHeight: 1,
               }}>
@@ -75,7 +75,7 @@ export default function StageTracker() {
                 fontSize: '0.5rem',
                 fontWeight: 600,
                 letterSpacing: '0.15em',
-                color: isActive ? 'var(--text-dark)' : 'rgba(0,0,0,0.3)',
+                color: isActive ? 'var(--text-dark)' : 'rgba(238, 243, 244, 0.98)',
                 transition: 'color 0.3s',
                 lineHeight: 1,
               }}>
@@ -89,8 +89,8 @@ export default function StageTracker() {
                 background: isActive
                   ? 'var(--text-dark)'
                   : isPast
-                  ? 'rgba(0,0,0,0.4)'
-                  : 'rgba(0,0,0,0.2)',
+                  ? 'rgba(251, 249, 249, 0.91)'
+                  : 'rgba(249, 243, 243, 0.8)',
                 transition: 'all 0.35s',
                 marginTop: '0.15rem',
               }} />
