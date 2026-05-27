@@ -6,34 +6,45 @@ function ThriveIllustration() {
       <circle cx="200" cy="210" r="160" fill="rgba(180,140,80,0.2)" />
       <circle cx="200" cy="210" r="115" fill="rgba(180,140,80,0.15)" />
 
-      {/* Soil / base */}
-      <ellipse cx="200" cy="400" rx="130" ry="32" fill="rgba(80,50,20,0.35)" />
-      <ellipse cx="200" cy="395" rx="110" ry="25" fill="rgba(80,50,20,0.45)" />
+      {/* ── Growth plant from Section 2 (centred in 400×460 canvas, offset +50x +55y) ── */}
+      {/* Soil */}
+      <ellipse cx="200" cy="419" rx="120" ry="34" fill="#2e1f15" opacity="0.95"/>
+      <ellipse cx="200" cy="415" rx="100" ry="25" fill="#3c2818"/>
+      <ellipse cx="200" cy="411" rx="79" ry="18" fill="#4c3020"/>
 
-      {/* Main thick stem */}
-      <path d="M200 393 Q196 310 200 220" stroke="#4a6b3a" strokeWidth="8" strokeLinecap="round"/>
-      <path d="M200 393 Q202 310 200 220" stroke="#6a8a5a" strokeWidth="3" strokeLinecap="round" opacity="0.4"/>
+      {/* Stem – taller S-curved */}
+      <path d="M200 410 Q193 360 197 310 Q200 270 198 230 Q197 200 200 165" stroke="#4e6e2e" strokeWidth="4" fill="none" strokeLinecap="round"/>
 
-      {/* Large lower branches */}
-      <path d="M200 360 Q145 318 108 298 Q148 338 200 355" fill="#4a7040" opacity="0.9"/>
-      <path d="M200 360 Q255 318 292 298 Q252 338 200 355" fill="#5a8050" opacity="0.85"/>
+      {/* Branch left mid */}
+      <path d="M199 310 Q174 293 156 281" stroke="#4e6e2e" strokeWidth="2.8" fill="none" strokeLinecap="round"/>
+      {/* Branch right upper */}
+      <path d="M199 255 Q222 239 240 227" stroke="#4e6e2e" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+      {/* Branch left upper */}
+      <path d="M200 220 Q178 203 164 191" stroke="#4e6e2e" strokeWidth="2.2" fill="none" strokeLinecap="round"/>
 
-      {/* Mid branches */}
-      <path d="M200 320 Q148 268 112 245 Q150 288 200 315" fill="#5a8050" opacity="0.88"/>
-      <path d="M200 320 Q252 268 288 245 Q250 288 200 315" fill="#6a9060" opacity="0.82"/>
+      {/* Leaf set 1 – bottom */}
+      <path d="M199 325 Q164 303 154 273 Q176 283 199 305" fill="#5f8238"/>
+      <path d="M199 325 Q232 305 242 275 Q220 285 199 305" fill="#6d9244"/>
 
-      {/* Upper branches */}
-      <path d="M200 280 Q152 228 118 205 Q152 248 200 275" fill="#6a9060" opacity="0.85"/>
-      <path d="M200 280 Q248 228 282 205 Q248 248 200 275" fill="#7aa070" opacity="0.8"/>
+      {/* Leaf set 2 – mid */}
+      <path d="M199 277 Q172 255 164 229 Q186 237 199 259" fill="#6d9244"/>
+      <path d="M199 277 Q226 257 234 231 Q212 239 199 259" fill="#7ba84e"/>
 
-      {/* Top branches */}
-      <path d="M200 248 Q158 198 128 175 Q162 220 200 243" fill="#7aa070" opacity="0.88"/>
-      <path d="M200 248 Q242 198 272 175 Q238 220 200 243" fill="#8ab080" opacity="0.82"/>
+      {/* Branch leaf left */}
+      <path d="M156 281 Q134 270 126 253 Q144 259 156 273" fill="#6d9244" opacity="0.85"/>
+      {/* Branch leaf right upper */}
+      <path d="M240 227 Q260 217 266 201 Q250 208 240 219" fill="#7ba84e" opacity="0.85"/>
+      {/* Branch leaf left upper */}
+      <path d="M164 191 Q142 179 136 161 Q154 169 164 183" fill="#7ba84e" opacity="0.8"/>
 
-      {/* Crown */}
-      <path d="M200 230 Q185 188 175 158 Q196 192 200 228" fill="#8ab080" opacity="0.9"/>
-      <path d="M200 230 Q215 188 225 158 Q204 192 200 228" fill="#9ac090" opacity="0.85"/>
-      <path d="M200 220 Q200 180 200 155" stroke="#6a9060" strokeWidth="4" strokeLinecap="round" opacity="0.6"/>
+      {/* Leaf set 3 – upper */}
+      <path d="M200 230 Q174 209 166 181 Q188 193 200 213" fill="#7ba84e"/>
+      <path d="M200 230 Q226 211 234 183 Q212 195 200 213" fill="#8ebc5a"/>
+
+      {/* Top leaves */}
+      <path d="M200 185 Q182 165 176 143 Q194 155 200 175" fill="#8ebc5a"/>
+      <path d="M200 185 Q218 165 224 143 Q206 155 200 175" fill="#9fcc6a" opacity="0.9"/>
+      <path d="M200 163 Q194 147 190 130" stroke="#9fcc6a" strokeWidth="2" fill="none" strokeLinecap="round"/>
 
       {/* Dashed orbital */}
       <circle cx="200" cy="290" r="105" stroke="rgba(180,140,80,0.4)" strokeWidth="1.5" strokeDasharray="6 5"/>
