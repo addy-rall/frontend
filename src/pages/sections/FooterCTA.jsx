@@ -1,4 +1,3 @@
-
 const FEATURES = [
   { icon: '👤', title: 'Personalized Career Guidance' },
   { icon: '🎓', title: 'Skill Development Resources' },
@@ -34,6 +33,31 @@ export default function FooterCTA({ onStartAssessment, onCounsellors }) {
           `,
           pointerEvents: 'none',
         }} />
+
+        {/* Light rays */}
+        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, pointerEvents: 'none', overflow: 'hidden' }}>
+          <div style={{ position: 'absolute', top: '-5%', left: '52%', width: '3px', height: '75%', background: 'linear-gradient(to bottom, rgba(201,169,110,0.1), transparent)', transform: 'rotate(-10deg)', transformOrigin: 'top center' }} />
+          <div style={{ position: 'absolute', top: '-5%', left: '57%', width: '120px', height: '75%', background: 'linear-gradient(to bottom, rgba(201,169,110,0.07), transparent)', transform: 'rotate(6deg)', transformOrigin: 'top center', opacity: 0.7 }} />
+          <div style={{ position: 'absolute', top: '-5%', left: '47%', width: '60px', height: '75%', background: 'linear-gradient(to bottom, rgba(201,169,110,0.06), transparent)', transform: 'rotate(-24deg)', transformOrigin: 'top center', opacity: 0.5 }} />
+        </div>
+
+        {/* Mountain silhouettes */}
+        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, pointerEvents: 'none', opacity: 0.22 }}>
+          <svg width="100%" height="280" viewBox="0 0 1400 280" preserveAspectRatio="xMidYMax meet">
+            <path d="M0 280 L250 105 L480 220 L720 55 L960 175 L1150 90 L1400 185 L1400 280Z" fill="#4a2018"/>
+            <path d="M0 280 L180 175 L420 255 L640 130 L850 218 L1060 145 L1260 225 L1400 180 L1400 280Z" fill="#5a2820" opacity="0.7"/>
+            <path d="M0 280 L100 230 L300 265 L520 210 L720 248 L940 205 L1180 252 L1400 225 L1400 280Z" fill="#3a1810" opacity="0.8"/>
+          </svg>
+        </div>
+
+        {/* Birds */}
+        <svg style={{ position: 'absolute', right: '6%', top: '30%', pointerEvents: 'none', opacity: 0.28, animation: 'drift 6s ease-in-out infinite alternate' }}
+             width="130" height="55" viewBox="0 0 130 55">
+          <path d="M8 28 Q14 22 20 28 Q26 22 32 28"   stroke="rgba(255,255,255,0.6)" strokeWidth="1.3" fill="none" strokeLinecap="round"/>
+          <path d="M48 16 Q53 10 58 16 Q63 10 68 16"   stroke="rgba(255,255,255,0.5)" strokeWidth="1.3" fill="none" strokeLinecap="round"/>
+          <path d="M85 34 Q90 28 95 34 Q100 28 105 34" stroke="rgba(255,255,255,0.4)" strokeWidth="1.3" fill="none" strokeLinecap="round"/>
+          <path d="M112 10 Q116 5 120 10 Q124 5 128 10" stroke="rgba(255,255,255,0.3)" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+        </svg>
 
         {/* Decorative lines */}
         <div style={{
@@ -228,6 +252,10 @@ export default function FooterCTA({ onStartAssessment, onCounsellors }) {
             grid-template-columns: 1fr 1fr !important;
             gap: 1.5rem !important;
           }
+        }
+        @keyframes drift {
+          from { transform: translateX(0); }
+          to   { transform: translateX(14px); }
         }
       `}</style>
     </footer>
