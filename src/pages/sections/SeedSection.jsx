@@ -340,20 +340,7 @@ export default function SeedSection({ onStartAssessment, onCounsellors, onResume
             </button>
           </div>
 
-          {/* Feature pills */}
-          <div className="reveal delay-4" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '2.5rem' }}>
-            {['✦ Personality Assessment', '📄 Resume Analyser', '👥 Free Counsellors'].map(tag => (
-              <span key={tag} style={{
-                padding: '0.3rem 0.75rem',
-                background: 'rgba(94,196,196,0.08)',
-                backdropFilter: 'blur(6px)',
-                border: '1px solid rgba(94,196,196,0.2)', borderRadius: '2px',
-                fontFamily: 'var(--font-body)', fontSize: '0.72rem', fontWeight: 500,
-                color: 'rgba(140,210,215,0.8)',
-              }}>{tag}</span>
-            ))}
-          </div>
-
+        
           {/* Stats */}
           <div className="reveal delay-5" style={{
             display: 'flex', gap: '2.5rem', flexWrap: 'wrap',
